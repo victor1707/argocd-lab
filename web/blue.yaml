@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: web-blue
 spec:
-  replicas: 1
+  replicas: 2
   progressDeadlineSeconds: 60          # report failure after 1 minute
   selector:
     matchLabels: {app: web-blue}       # must match the pod labels below
