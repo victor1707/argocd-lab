@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"      # after the Gateway
+spec:
+  parentRefs:
+  - name: shop-gw
+    sectionName: http
+  hostnames:
+  - web.10.10.10.243.nip.io
+  rules:
+  - backendRefs:
+    - name: web-blue
+      port: 9898
+      weight: 100 # blue
+    - name: web-green
+      port: 9898
+      weight: 0 # green

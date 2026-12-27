@@ -1,0 +1,18 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shop-gw
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"      # after the apps (wave 0)
+spec:
+  gatewayClassName: nginx
+  infrastructure:
+    annotations:
+      lbipam.cilium.io/ips: 10.10.10.243   # ask Cilium for this IP
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    allowedRoutes:
+      namespaces:
+        from: Same
