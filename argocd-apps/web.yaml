@@ -15,6 +15,9 @@ spec:
     server: https://kubernetes.default.svc
     namespace: gitops-lab
   syncPolicy:
+    automated:
+      prune: true                            # deleted in Git = deleted in the cluster
+      selfHeal: true                         # changed by hand = put back
     syncOptions:
     - CreateNamespace=true
     - ServerSideApply=true
